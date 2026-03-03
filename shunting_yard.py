@@ -8,6 +8,31 @@ def tokenize(expression: str) -> list[str]:
                 tokens.append(charactere)
     return tokens
 
+def infixe_a_postfixe(tokens: list[str]) -> list[str]:
+    priorite = {'+': 1, '-': 1, '*': 2, '/': 2}
+    sortie = []
+    pile = []
+    for token in tokens:
+        if token.isnumeric() or token.replace('.','',1).isnumeric():
+            sortie.append(token)
+        elif token in priorite:
+            while pile and pile[-1] in priorite and priorite[pile[-1]] >= priorite[token]:
+                sortie.append(pile.pop())
+            pile.append(token)
+        elif token == '(':
+            pile.append(token)
+        elif token == ')':
+            while pile and pile[-1] != '(':
+                sortie.append(pile.pop())
+            pile.pop()
+    return sortie + pile[::-1]          
 
-x = tokenize("10.99+4*2.75-(3/2)")
+    
+    
+    
+    
+
+
+x = tokenize("3+4*2/(1-5)")
 print(x)
+print(infixe_a_postfixe(x))
