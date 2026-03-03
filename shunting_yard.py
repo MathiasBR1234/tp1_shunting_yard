@@ -8,7 +8,7 @@ def tokenize(expression: str) -> list[str]:
                 tokens.append(charactere)
     return tokens
 
-def infixe_a_postfixe(tokens: list[str]) -> list[str]:
+def infix_to_postfix(tokens: list[str]) -> list[str]:
     priorite = {'+': 1, '-': 1, '*': 2, '/': 2}
     sortie = []
     pile = []
@@ -35,4 +35,4 @@ def infixe_a_postfixe(tokens: list[str]) -> list[str]:
 
 x = tokenize("3+4*2/(1-5)")
 print(x)
-print(infixe_a_postfixe(x))
+print(infix_to_postfix(x))
