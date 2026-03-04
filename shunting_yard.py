@@ -26,7 +26,7 @@ def infix_to_postfix(tokens: list[str]) -> list[str]:
     pile = []
     
     for token in tokens:
-        #si le token est un nombre, on l'ajoute à la sortie
+        #si le token est un nombre (entier, à virgule ou négatif), on l'ajoute à la sortie
         if token.isnumeric() or token.replace('.','',1).isnumeric() or (token.startswith('-') and token[1:].isnumeric()) or (token.startswith('-') and token[1:].replace('.','',1).isnumeric()):
             sortie.append(token)
         #si le token est un opérateur, on dépile les opérateurs de la pile qui ont une priorité supérieure ou égale à celle du token, puis on empile le token
@@ -77,9 +77,9 @@ def evaluate_postfix(tokens: list[str]) -> float:
     
 
 
-x = tokenize("3+-4.99*2/(1.09--5)")
-print(x)
-y = infix_to_postfix(x)
-print(y)
-z = evaluate_postfix(y)
-print(z)
+#x = tokenize(str(3+-4.99*2/(1.09--5)))
+#print(x)
+#y = infix_to_postfix(x)
+#print(y)
+#z = evaluate_postfix(y)
+#print(z)
