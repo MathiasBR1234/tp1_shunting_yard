@@ -36,23 +36,18 @@ def infix_to_postfix(tokens: list[str]) -> list[str]:
     pile = []
     
     for token in tokens:
-        #si le token est un nombre (entier, à virgule ou négatif), on l'ajoute à la sortie
         if token.isnumeric() or token.replace('.','',1).isnumeric() or (token.startswith('-') and token[1:].isnumeric()) or (token.startswith('-') and token[1:].replace('.','',1).isnumeric()):
             sortie.append(token)
-        #si le token est un opérateur, on dépile les opérateurs de la pile qui ont une priorité supérieure ou égale à celle du token, puis on empile le token
         elif token in priorite:
             while pile and pile[-1] in priorite and priorite[pile[-1]] >= priorite[token]:
                 sortie.append(pile.pop())
             pile.append(token)
-        #si le token est une parenthèse ouvrante, on l'empile
         elif token == '(':
             pile.append(token)
-        #si le token est une parenthèse fermante, on dépile jusqu'à la parenthèse ouvrante
         elif token == ')':
             while pile and pile[-1] != '(':
                 sortie.append(pile.pop())
             pile.pop()
-    #quand tous les tokens ont été traités, on dépile les opérateurs restants
     return sortie + pile[::-1]          
 
 
@@ -81,7 +76,3 @@ def evaluate_postfix(tokens: list[str]) -> float:
                 pile.append(a/b)
    
     return pile[0]
-
-
-x = tokenize("(9-5)")
-print(x)
