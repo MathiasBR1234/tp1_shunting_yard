@@ -11,13 +11,22 @@ def tokenize(expression: str) -> list[str]:
             if len(tokens)>0 and charactere in "0123456789." and tokens[-1] not in "+*/()":
                 if charactere == "-" and tokens[-1] in "+-*/(":
                     tokens.append(charactere)
-                tokens[-1] = tokens[-1] +charactere
+                else:
+                    tokens[-1] = tokens[-1] +charactere
+            elif charactere in "+*/" and (len(tokens)==0 or tokens[-1] in "+-*/("):
+                raise Erreur(f"Expression invalide: opérateur ({charactere}) mal placé ou en trop.") 
+            elif charactere=="0" and tokens[-1]=="/":
+                raise Erreur(f"Expression invalide: division par zéro.")
             else:
                 tokens.append(charactere)
-        
         else:
             raise Erreur(f"Opérateur inconnu: Caractère ({charactere}) invalide.")
-    
+        for elements in tokens:
+            if elements.count(".") > 1 or elements==".":
+                raise Erreur(f"expression invalide: nombre mal formé ({elements}).")
+    if tokens.count("(") != tokens.count(")"):
+       raise Erreur(f"Expression invalide: paranthèses non appariées.")
+              
     return tokens
 
 def infix_to_postfix(tokens: list[str]) -> list[str]:
@@ -71,15 +80,7 @@ def evaluate_postfix(tokens: list[str]) -> float:
                 pile.append(a/b)
    
     return pile[0]
-    
-    
-    
-    
 
 
-#x = tokenize(str(3+-4.99*2/(1.09--5)))
-#print(x)
-#y = infix_to_postfix(x)
-#print(y)
-#z = evaluate_postfix(y)
-#print(z)
+x = tokenize("(9+5)")
+print(x)

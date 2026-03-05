@@ -8,9 +8,11 @@ def calculer(expression: str):
         reponse = evaluate_postfix(postfix)
         champ_postfix.config(text=f"Notation postfixée: {postfix}")
         champ_resultat.config(text=f"Résultat: {reponse}")
+        champ_erreur.config(text="")
     except Exception as e:
-        champ_erreur = tk.Label(text=f"Erreur: {str(e)}")
-        champ_erreur.pack()
+        champ_erreur.config(text=f"Erreur: {str(e)}")
+        champ_postfix.config(text="")
+        champ_resultat.config(text="")
 
 fenetre = tk.Tk()
 fenetre.title("Calculatrice Shunting Yard")
@@ -23,11 +25,13 @@ champ_saisie = tk.Entry(fenetre, textvariable=equation)
 bouton_calculer = tk.Button(fenetre, text="calculer", command=lambda: calculer(equation.get()))
 champ_postfix = tk.Label(fenetre, text="")
 champ_resultat = tk.Label(fenetre, text="")
+champ_erreur = tk.Label(text="", fg="red")
 
 champ_saisie.pack()
 bouton_calculer.pack()
 champ_postfix.pack()
 champ_resultat.pack()
+champ_erreur.pack()
 
 
 fenetre.mainloop()
