@@ -6,17 +6,18 @@ def tokenize(expression: str) -> list[str]:
     tokens = []    
     for charactere in expression:
         
-        if charactere in "0123456789+-*/().":
-            
-            if len(tokens)>0 and charactere in "0123456789." and tokens[-1] not in "+*/()":
-                if charactere == "-" and tokens[-1] in "+-*/(":
-                    tokens.append(charactere)
+        if charactere in "0123456789+-*/().":  
+            if len(tokens) > 0 and charactere in "0123456789.":
+                # vérification division par zéro avant concaténation
+                if charactere == "0" and tokens[-1] == "/":
+                    raise Erreur(f"Expression invalide: division par zéro.")
+                peu_concat = tokens[-1] not in "+*/()" or (tokens[-1] == '-' and (len(tokens) == 1 or tokens[-2] in "+-*/("))
+                if peu_concat:
+                    tokens[-1] = tokens[-1] + charactere
                 else:
-                    tokens[-1] = tokens[-1] +charactere
+                    tokens.append(charactere)
             elif charactere in "+*/" and (len(tokens)==0 or tokens[-1] in "+-*/("):
                 raise Erreur(f"Expression invalide: opérateur ({charactere}) mal placé ou en trop.") 
-            elif charactere=="0" and tokens[-1]=="/":
-                raise Erreur(f"Expression invalide: division par zéro.")
             else:
                 tokens.append(charactere)
         else:
@@ -25,7 +26,7 @@ def tokenize(expression: str) -> list[str]:
             if elements.count(".") > 1 or elements==".":
                 raise Erreur(f"expression invalide: nombre mal formé ({elements}).")
     if tokens.count("(") != tokens.count(")"):
-       raise Erreur(f"Expression invalide: paranthèses non appariées.")
+        raise Erreur(f"Expression invalide: paranthèses non appariées.")
               
     return tokens
 
@@ -82,5 +83,5 @@ def evaluate_postfix(tokens: list[str]) -> float:
     return pile[0]
 
 
-x = tokenize("(9+5)")
+x = tokenize("(9-5)")
 print(x)
